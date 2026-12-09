@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="controllers/controllers.csproj" />
+  <Project Path="DAL/DAL.csproj" Id="96c495a2-2a11-438b-bb60-4ca8a2db14da" />
 </Solution>
