@@ -27,5 +27,15 @@ namespace DAL.Repositories
             }
             return student;
         }
+        
+        public async Task<IEnumerable<Student>> GetAllStudents()
+        {
+            return await Task.FromResult(_context.students);
+        }
+
+        public async Task<Student> GetStudentById(int id)
+        {
+            return await _context.students.FindAsync(id);
+        }
     }
 }
