@@ -47,9 +47,9 @@ namespace DAL.Repositories
             return await Task.FromResult(_context.students);
         }
 
-        public async Task<Student> GetStudentById(int id)
+        public async Task<Student> GetStudentById(int studentId)
         {
-            return await _context.students.FindAsync(id);
+            return await _context.students.FindAsync(studentId);
         }
     }
 }
