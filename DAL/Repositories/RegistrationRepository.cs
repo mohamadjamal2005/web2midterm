@@ -14,42 +14,42 @@ namespace DAL.Repositories
         {
             _context = context;
         }
-        public async Task<Student> AddStudent(Student student)
+        public async Task<Registration> AddRegistration(Registration registration)
         {
-            _context.Add(student);
+            _context.Add(registration);
             try
             {
                 await _context.SaveChangesAsync();
             }
             catch (Exception ex)
             {
-                throw new Exception("An error occurred while adding the student.", ex);
+                throw new Exception("An error occurred while adding the registration.", ex);
             }
-            return student;
+            return registration;
         }
 
-        public async Task<Student> RemoveStudent(Student student)
+        public async Task<Registration> RemoveRegistration(Registration registration)
         {
-            _context.Remove(student);
+            _context.Remove(registration);
             try
             {
                 await _context.SaveChangesAsync();
             }
             catch (Exception ex)
             {
-                throw new Exception("An error occurred while removing the student.", ex);
+                throw new Exception("An error occurred while removing the registration.", ex);
             }
-            return student;
+            return registration;
         }
 
-        public async Task<IEnumerable<Student>> GetAllStudents()
+        public async Task<IEnumerable<Registration>> GetAllRegistrations()
         {
-            return await Task.FromResult(_context.students);
+            return await Task.FromResult(_context.registrations);
         }
 
-        public async Task<Student> GetStudentById(int studentId)
+        public async Task<Registration> GetRegistrationById(int registrationId)
         {
-            return await _context.students.FindAsync(studentId);
+            return await _context.registrations.FindAsync(registrationId);
         }
     }
 }

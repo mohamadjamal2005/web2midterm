@@ -7,9 +7,9 @@ namespace DAL.Repositories
 {
     public interface IRegistrationRepository
     {
-        public Task<Student> AddStudent(Student student);
-        public Task<Student> RemoveStudent(Student student);
-        public Task<IEnumerable<Student>> GetAllStudents();
-        public Task<Student> GetStudentById(int studentId);
+        public Task<Registration> AddRegistration(Registration registration);
+        public Task<Registration> RemoveRegistration(Registration registration);
+        public Task<IEnumerable<Registration>> GetAllRegistrations();
+        public Task<Registration> GetRegistrationById(int registrationId);
     }
 }
