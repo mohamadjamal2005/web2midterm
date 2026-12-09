@@ -33,12 +33,12 @@ namespace API.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetRegistrationById(int id)
+        public async Task<IActionResult> GetRegistrationById(int registrationId)
         {
             RegistrationDto registration;
             try
             {
-                var response = await _registrationService.GetRegistrationById(id);
+                var response = await _registrationService.GetRegistrationById(registrationId);
                 return StatusCode((int)response.Status, response);
             }
             catch (Exception ex)
@@ -63,11 +63,11 @@ namespace API.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> RemoveRegistration(int id)
+        public async Task<IActionResult> RemoveRegistration(int registrationId)
         {
             try
             {
-                var response = await _registrationService.RemoveRegistration(id);
+                var response = await _registrationService.RemoveRegistration(registrationId);
                 return StatusCode((int)response.Status, response);
             }
             catch (Exception ex)
